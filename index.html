@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Um simulador de vida fantástica onde cada escolha molda uma nova existência.">
+  <title>That Time I Got Reincarnated | Simulador de Vida Isekai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient--one"></div><div class="ambient ambient--two"></div><div class="ambient-grid"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <main class="app-shell">
+    <header class="topbar"><a class="brand" href="#" aria-label="Início"><span class="brand-mark">✦</span><span>AFTERLIGHT <small>UM SIMULADOR DE VIDA ISEKAI</small></span></a><div class="topbar-actions"><button id="language-toggle" class="language-button" type="button" aria-label="Mudar idioma">PT</button><button id="delete-save" class="icon-button" type="button" title="Apagar progresso salvo" aria-label="Apagar progresso salvo">⌫</button></div></header>
+
+    <section id="screen-start" class="screen screen--active">
+      <div class="hero"><p class="eyebrow"><span></span> UMA VIDA ALÉM DESTE MUNDO</p><h1>AQUELE MOMENTO EM QUE<br><em>RENASCÍ</em></h1><p class="hero-subtitle">Sua nova existência começa aqui.</p><div class="hero-divider"><i></i><span>✦</span><i></i></div>
+        <p class="hero-copy">Every life leaves a mark. Every choice shapes a soul.<br>What will you carry into the world beyond?</p>
+        <div class="hero-actions"><button id="start-new" class="button button--primary" type="button"><span>Begin a new life</span><b>↗</b></button><button id="continue-life" class="button button--secondary hidden" type="button">Continue your story <span>→</span></button></div>
+        <div class="world-teaser"><span>✧</span><span>ELARIA</span><i></i><span>GRUM</span><i></i><span>LUMINOUS FOREST</span><span>✧</span></div>
+      </div>
+      <div class="start-art" aria-hidden="true"><div class="orbit orbit--outer"></div><div class="orbit orbit--inner"></div><div class="sigil">✧</div><div class="star star--a">✦</div><div class="star star--b">✧</div><div class="star star--c">✦</div><div class="art-caption">A soul is never born by chance.</div></div>
+    </section>
+
+    <section id="screen-prelife" class="screen">
+      <div class="section-heading"><p class="eyebrow"><span></span> BEFORE THE BEGINNING</p><h2>Your previous life</h2><p class="muted">Before your new existence, you had another life...</p></div>
+      <div class="prelife-layout"><aside class="prelife-aside panel"><div class="avatar-orb">◌</div><p class="eyebrow">A HUMAN STORY</p><h3 id="prelife-age">Age 27</h3><p id="prelife-intro" class="muted">An ordinary life, full of small decisions that mattered more than you knew.</p><div class="progress-label"><span>MEMORIES</span><span id="prelife-count">0 / 5</span></div><div class="progress-track"><i id="prelife-progress"></i></div><div class="aside-quote">“The soul remembers what the mind lets go.”</div></aside>
+        <article class="event-panel panel"><p class="eyebrow" id="prelife-step-label">A MOMENT THAT SHAPED YOU</p><h2 id="prelife-event-title">A choice to make</h2><p id="prelife-event-description" class="event-copy"></p><div id="prelife-choices" class="choice-list"></div></article></div>
+    </section>
+
+    <section id="screen-skill-reveal" class="screen reveal-screen"><div class="reveal-content"><p class="eyebrow"><span></span> THE SOUL REMEMBERS</p><h2>Your previous existence has<br><em>shaped your soul...</em></h2><div class="skill-reveal-card" id="skill-reveal-card"><span class="skill-symbol">✧</span><p class="eyebrow" id="reveal-category">UNIQUE SKILL</p><h3 id="reveal-name">SAGE</h3><p id="reveal-description" class="muted"></p><div id="reveal-effects" class="effect-list"></div><div class="affinity-row" id="reveal-affinities"></div></div><button id="continue-to-roll" class="button button--primary" type="button"><span>Face your new destiny</span><b>↗</b></button></div></section>
+
+    <section id="screen-roll" class="screen"><div class="roll-content"><p class="eyebrow"><span></span> REINCARNATION</p><h2>A new existence awaits you...</h2><p class="muted">The threads of fate are taking shape.</p><div id="roll-stage" class="roll-stage"><div id="roll-emblem" class="roll-emblem">✧</div><p id="roll-race-name" class="roll-race-name">?</p><p id="roll-race-tier" class="roll-race-tier">YOUR SOUL IS IN TRANSIT</p></div><button id="roll-button" class="button button--primary" type="button"><span>Reveal your form</span><b>✦</b></button><div id="race-result" class="race-result hidden"><p class="eyebrow">YOUR NEW FORM</p><h3 id="result-name">Human</h3><span id="result-rarity" class="rarity-pill">COMMON · 70%</span><p id="result-description" class="muted"></p><div id="result-traits" class="trait-list"></div><button id="roll-continue" class="button button--primary" type="button"><span>Continue</span><b>↗</b></button></div></div></section>
+
+    <section id="screen-creation" class="screen"><div class="creation-card panel"><p class="eyebrow"><span></span> A NAME FOR YOUR NEW LIFE</p><h2>Who will you become?</h2><p class="muted" id="creation-race-summary"></p><label for="input-name">Character name</label><input id="input-name" type="text" maxlength="24" autocomplete="off" placeholder="Enter a name"><p class="form-hint">Your previous life and unique skill will follow you.</p><button id="create-character" class="button button--primary" type="button"><span>Begin this life</span><b>↗</b></button></div></section>
+
+    <section id="screen-game" class="screen">
+      <div class="game-heading"><div><p class="eyebrow"><span></span> YOUR CHRONICLE</p><h2 id="character-title">A new story</h2></div><span id="life-stage" class="stage-pill">INFANCY</span></div>
+      <div class="game-grid"><div class="game-main">
+        <article class="profile-card panel"><div class="profile-top"><div class="profile-avatar" id="profile-avatar">✧</div><div class="profile-identity"><h3 id="profile-name">Name</h3><p><span id="profile-race">Human</span><span class="dot-separator">·</span><span id="profile-location">Kingdom of Elaria</span></p></div><div class="gold-display"><span>◈</span><b id="profile-coins">20</b><small>COINS</small></div></div><div class="profile-meta"><div><small>AGE</small><b id="profile-age">0</b><span>years</span></div><div><small>RACE</small><b id="profile-rarity">Common</b><span>origin</span></div><div><small>YEARLY ACTIONS</small><b id="actions-left">3 / 3</b><span>remaining</span></div></div></article>
+        <article class="panel attributes-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR CONDITION</p><h3>Attributes</h3></div><span class="subtle-icon">◈</span></div><div id="attributes-grid" class="attributes-grid"></div></article>
+        <article class="panel skill-panel"><div class="panel-heading"><div><p class="eyebrow">SOULBOUND</p><h3>Skills & traits</h3></div><span class="subtle-icon">✧</span></div><div id="skills-list" class="skills-list"></div></article>
+        <article class="panel event-card"><div class="event-card-heading"><div><p class="eyebrow" id="current-event-type">A MOMENT IN YOUR LIFE</p><h3 id="current-event-title">A quiet year</h3></div><span id="event-icon" class="event-icon">✦</span></div><p id="current-event-description" class="event-copy">Your story is waiting to unfold.</p><div id="event-choices" class="choice-list"></div></article>
+        <div class="action-panel panel"><div class="panel-heading"><div><p class="eyebrow">SHAPE YOUR YEAR</p><h3>Choose an action</h3></div><span id="action-status" class="muted small"></span></div><div id="actions-grid" class="actions-grid"></div><button id="age-up" class="button button--primary age-button" type="button"><span>Age up</span><b>→</b></button></div>
+      </div>
+      <aside class="game-aside"><article class="panel unique-panel"><p class="eyebrow">YOUR UNIQUE SKILL</p><h3 id="unique-skill-name">SAGE</h3><p id="unique-skill-description" class="muted"></p><div id="unique-skill-tags" class="skill-tags"></div></article><article class="panel history-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR JOURNEY</p><h3>Life history</h3></div><span class="subtle-icon">⌁</span></div><div id="life-history" class="history-list"></div></article><button id="save-status" class="save-status" type="button" title="Progress is saved automatically"><span>●</span> Progress saved automatically</button></aside></div>
+    </section>
+
+    <section id="screen-death" class="screen"><div class="death-content"><p class="eyebrow"><span></span> THE FINAL CHAPTER</p><h2>A life remembered</h2><p class="muted">Every end carries the shape of everything that came before.</p><article class="death-card panel"><div class="death-crest">✦</div><p class="eyebrow">IN MEMORY OF</p><h3 id="death-name">Name</h3><p id="death-summary" class="muted"></p><div class="death-stats" id="death-stats"></div><div><p class="eyebrow">SOULBOUND SKILLS</p><div id="death-skills" class="skills-list"></div></div><div><p class="eyebrow">MOMENTS THAT REMAIN</p><div id="death-highlights" class="history-list"></div></div></article><button id="new-life-after-death" class="button button--primary" type="button"><span>Begin another life</span><b>↗</b></button></div></section>
+  </main>
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title"><div class="modal-card"><span class="modal-mark">!</span><p class="eyebrow">A MOMENT OF DECISION</p><h2 id="modal-title">Are you sure?</h2><p id="modal-description" class="muted"></p><div class="modal-actions"><button id="modal-cancel" class="button button--secondary" type="button">Cancel</button><button id="modal-confirm" class="button button--danger" type="button">Erase progress</button></div></div></div>
+  <div class="audio-controls">
+    <button id="music-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Pausar música">♫ <span>Música ligada</span></button>
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="true" aria-label="Desativar efeitos sonoros">♪ <span>Efeitos sonoros</span></button>
+  </div>
+  <audio id="background-music" src="assets/beginning.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
